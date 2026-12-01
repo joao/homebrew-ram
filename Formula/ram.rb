@@ -1,8 +1,8 @@
 class Ram < Formula
   desc "Show the top apps by RAM usage"
   homepage "https://github.com/joao/homebrew-ram"
-  url "https://github.com/joao/homebrew-ram/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "e71a12a539a57e4568b39e10a8071f7da8f4d45796bb597516074ed4688a90be"
+  url "https://github.com/joao/homebrew-ram/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "00fd86fb3487d51fae28390999c5c7943baafc63f24f2497ca41ee9f3e866e0e"
   depends_on :macos
 
   def install
