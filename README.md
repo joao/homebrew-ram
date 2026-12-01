@@ -5,8 +5,7 @@ Show the top apps by RAM usage on macOS. Each line has a coloured bar sized to t
 ## Install
 
 ```bash
-brew tap joao/ram
-brew install ram
+brew install joao/ram/ram
 ```
 
 ## Usage
