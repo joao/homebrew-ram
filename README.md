@@ -1,10 +1,10 @@
 # ram
 
-Show which apps are using the most RAM on your Mac.
+List the apps using the most RAM on macOS.
 
-By default you get the top 10. Each line has a coloured bar that shrinks to fit the terminal, the amount of memory, its share of installed RAM, and the process count.
+Shows the top 10 by default. Pass a number to choose how many apps to list, for example `ram 20`. Each line has a coloured bar sized to the terminal, the memory used, its share of installed RAM, and the process count.
 
-A final line shows total memory in use. It is calculated the same way as Activity Monitor: app memory (anonymous minus purgeable), wired, and compressed.
+The summary line shows total memory in use, calculated the same way as Activity Monitor: app memory (anonymous minus purgeable), wired, and compressed.
 
 ![ram showing the top 10 apps](screenshot.png)
 
