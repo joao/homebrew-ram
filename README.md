@@ -17,6 +17,7 @@ brew install joao/ram/ram
 ## Usage
 
 ```bash
-ram       # top 10 apps
-ram 20    # top 20 apps
+ram          # top 10 apps
+ram 20       # top 20 apps
+ram --help   # show usage
 ```

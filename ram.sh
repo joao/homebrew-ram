@@ -1,10 +1,48 @@
 #!/bin/bash
-# ram [N] — show the top N apps by RAM usage (default 10), with coloured bars
+# ram [N] — list the top N apps by RAM usage (default 10), with coloured bars
 # that shrink to fit the current Terminal window width, followed by a summary
 # of total RAM in use vs installed RAM, and swap usage.
+# ram -h, ram --help — print usage and exit. "ram help" does the same.
 
-# How many apps to show (first argument, or 10 if none given)
-n=${1:-10}
+usage() {
+  cat <<'EOF'
+Usage: ram [N]
+
+List the apps using the most RAM on macOS, default is top 10.
+
+  N                 Optional number of apps to list (default: 10)
+  help, -h, --help  Show this help
+
+Each line has a coloured bar sized to the terminal, the memory used,
+its share of installed RAM, and the process count.
+
+The summary line shows total memory in use, calculated the same way as
+Activity Monitor: app memory (anonymous minus purgeable), wired, and
+compressed.
+EOF
+}
+
+if [ "$#" -gt 1 ]; then
+  printf 'ram: unexpected argument: %s\nTry "ram --help" for usage.\n' "$2" >&2
+  exit 1
+fi
+
+case ${1:-} in
+  help|-h|--help)
+    usage
+    exit 0
+    ;;
+  '')
+    n=10
+    ;;
+  *[!0-9]*|0)
+    printf 'ram: invalid number of apps: %s\nTry "ram --help" for usage.\n' "$1" >&2
+    exit 1
+    ;;
+  *)
+    n=$1
+    ;;
+esac
 
 # Total physical RAM in KB (sysctl gives bytes), used for the % column
 total_kb=$(( $(sysctl -n hw.memsize) / 1024 ))
